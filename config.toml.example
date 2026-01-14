@@ -1,0 +1,62 @@
+# Logging level for tracing (e.g. trace, debug, info, warn, error).
+log_level = "info"
+
+# Websocket RPC URL for the target chain.
+rpc_url = "wss://your.rpc.provider/ws"
+
+# EOA private key used to approve and deposit (keep this secure).
+private_key = "0xYOUR_PRIVATE_KEY"
+
+# Enable alert-only mode to send notifications without depositing.
+# Remove this section to run in deposit mode.
+[alert_only]
+# Minimum available deposit (in 18-decimal token units) required to alert.
+min_deposit_tokens = "1"
+
+[deposit_info]
+# Pool contract address to monitor and deposit into.
+pool_address = "0xPOOL_ADDRESS"
+
+# Minimum available deposit (in 18-decimal token units) required to act.
+min_deposit_tokens = "0.5"
+
+# Allowed slippage in basis points when computing min shares.
+shares_slippage_bps = 100
+
+[deposit_info.fee_settings]
+# Minimum fee cap in ETH (as string, 18 decimals).
+min_fee_tokens = "0.01"
+
+# Maximum fee cap in ETH (as string, 18 decimals).
+max_fee_tokens = "0.1"
+
+# Fee size in basis points applied to the computed debt.
+fee_deposit_bps = 400
+
+[price_oracle]
+# Binance spot symbol (e.g. BTCUSDT, BTCUSDC).
+symbol = "BTCUSDT"
+
+# Price drop threshold (fractional, e.g. 0.03 == 3%).
+drop_threshold_rate = 0.03
+
+[notifications]
+# Telegram bot token for normal alerts.
+bot_token = "123456:ABCDEF"
+
+# Telegram chat ID for normal alerts.
+chat_id = "-1001234567890"
+
+# Message prefix prepended to alert text.
+message_prefix = "[YB-DEP] "
+
+# Optional: separate Telegram settings for error notifications.
+[error_notifications]
+# Telegram bot token for error alerts.
+bot_token = "123456:ABCDEF"
+
+# Telegram chat ID for error alerts.
+chat_id = "-1001234567890"
+
+# Message prefix prepended to error text.
+message_prefix = "[YB-DEP-ERROR] "
